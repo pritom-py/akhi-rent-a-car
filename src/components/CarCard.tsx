@@ -83,6 +83,7 @@ export function CarCard({
         ) : (
           <NoPhoto brand={car.brand} label={tr('photo_on_request')} />
         )}
+        {car.photo?.credit && <span className="sample-tag">{tr('sample_photo')}</span>}
       </Link>
       <div className="car-flags">
         {car.featured ? <span className="ribbon">{tr('featured_tag')}</span> : <span />}

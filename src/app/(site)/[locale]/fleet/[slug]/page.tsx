@@ -167,7 +167,7 @@ export default async function CarPage({ params }: Props) {
           brand: { '@type': 'Brand', name: car.brand },
           category,
           description: car.description || undefined,
-          image: car.gallery.map((p) => new URL(p.url, SITE_URL).href),
+          image: car.gallery.filter((p) => !p.credit).map((p) => new URL(p.url, SITE_URL).href),
           url: `${SITE_URL}/${locale}/fleet/${car.slug}`,
           ...(offers.length
             ? {

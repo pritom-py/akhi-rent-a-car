@@ -33,6 +33,8 @@ Changes appear on the website immediately. Booking requests arrive under **Leads
 
 Roles: **Super Admin** manages users and can delete inquiries. **Editor** manages content, vehicles and inquiry status.
 
+**Sample photos:** photos named `model-*.jpg` come from Wikimedia Commons and are not the company’s own cars. The site labels them and shows the author and license (`src/lib/photo-credits.json`). To replace one, upload a real photo under a different file name in the admin panel. `npm run seed -- --add-photos` gives photos to existing vehicles that have none.
+
 ## Deploying to Vercel
 
 Each Vercel build first runs `scripts/prepare-db.ts`. If the build log shows `[database] BUILD STOPPED`, it gives the reason and the fix. The script creates tables in an empty database and applies new migrations to one that is managed by migrations. It leaves a development database unchanged. It does not load content.

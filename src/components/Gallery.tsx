@@ -77,6 +77,23 @@ export function Gallery({ photos, locale }: { photos: Photo[]; locale: Locale })
         </div>
       )}
 
+      {photo.credit && (
+        <p className="photo-credit">
+          {tr('sample_note')}{' '}
+          <span>
+            {tr('photo_by')}:{' '}
+            <a href={photo.credit.source} target="_blank" rel="noopener noreferrer">{photo.credit.author}</a>
+            {' · '}
+            {photo.credit.licenseUrl ? (
+              <a href={photo.credit.licenseUrl} target="_blank" rel="noopener noreferrer license">{photo.credit.license}</a>
+            ) : (
+              photo.credit.license
+            )}
+            {' · '}{tr('photo_resized')}
+          </span>
+        </p>
+      )}
+
       <dialog
         ref={dialog}
         className="lightbox"

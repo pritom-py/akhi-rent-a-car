@@ -2,6 +2,7 @@
  * Loads the client's fleet, photos and starting website copy into the CMS.
  *
  *   npm run seed                  add whatever is missing (never overwrites admin edits)
+ *   npm run seed -- --add-photos  also give photos to existing vehicles that have none
  *   npm run seed -- --sync-media  re-upload the imported photos, e.g. after adding BLOB_READ_WRITE_TOKEN
  *
  * An admin account is created only when none exists and SEED_ADMIN_EMAIL and
@@ -18,6 +19,7 @@ import { ABOUT, FACILITIES, SERVICES, SETTINGS, SLIDES, WHY_US } from './data/co
 
 const photoPath = (file: string) => fileURLToPath(new URL(`./data/photos/${file}`, import.meta.url))
 const syncMedia = process.argv.includes('--sync-media')
+const addMissingPhotos = process.argv.includes('--add-photos')
 
 async function run() {
   if (!process.env.POSTGRES_URL) throw new Error('POSTGRES_URL is not set.')
@@ -91,12 +93,29 @@ async function run() {
     const photos: number[] = []
     const addPhotos = async () => {
       for (const [n, file] of (c.photos ?? []).entries()) {
-        photos.push(await media(file, `${c.name.en}${years} — photo ${n + 1}`, `${c.name.bn}${years} — ছবি ${n + 1}`))
+        const sample = file.startsWith('model-')
+        photos.push(
+          await media(
+            file,
+            `${c.name.en}${years} — ${sample ? 'sample photo' : `photo ${n + 1}`}`,
+            `${c.name.bn}${years} — ${sample ? 'নমুনা ছবি' : `ছবি ${n + 1}`}`,
+          ),
+        )
       }
     }
     const found = await payload.find({ collection: 'cars', where: { slug: { equals: c.slug } }, limit: 1 })
     if (found.docs[0]) {
-      if (syncMedia) await addPhotos()
+      const existing = found.docs[0]
+      const needsPhotos = addMissingPhotos && !existing.image && !existing.gallery?.length && Boolean(c.photos?.length)
+      if (syncMedia || needsPhotos) await addPhotos()
+      if (needsPhotos) {
+        await payload.update({
+          collection: 'cars',
+          id: existing.id,
+          data: { image: photos[0], gallery: photos.slice(1).map((image) => ({ image })) },
+        })
+        console.log(`  photos added: ${c.name.en}${years}`)
+      }
       continue
     }
     await addPhotos()

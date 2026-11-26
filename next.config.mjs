@@ -1,4 +1,12 @@
 import { withPayload } from '@payloadcms/next/withPayload'
+import { existsSync, readdirSync } from 'fs'
+
+// Photos committed in public/media are served as static files. Their CMS address is
+// /api/media/file/<name>, and a serverless function cannot be relied on to read them.
+// Uploads that are not in Git (Vercel Blob) still go through the API.
+const mediaDir = new URL('./public/media/', import.meta.url)
+const committedPhotos = (existsSync(mediaDir) ? readdirSync(mediaDir) : [])
+  .filter((file) => /^[\w-]+\.(jpe?g|png|webp|avif)$/i.test(file))
 
 const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -16,8 +24,11 @@ const nextConfig = {
     formats: ['image/webp'],
     remotePatterns: [{ protocol: 'https', hostname: '**.public.blob.vercel-storage.com' }],
   },
-  // Photos kept on local storage must ship with the API function on serverless hosts.
-  outputFileTracingIncludes: { '/api/[...slug]': ['./public/media/**'] },
+  async rewrites() {
+    return {
+      afterFiles: committedPhotos.map((file) => ({ source: `/api/media/file/${file}`, destination: `/media/${file}` })),
+    }
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

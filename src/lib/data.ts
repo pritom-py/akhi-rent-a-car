@@ -6,6 +6,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { CONTENT_TAG } from '@/server/revalidate'
 import { CONTACT_DEFAULTS } from './site'
+import { sampleCredit } from './sample-photo'
 import type { Locale } from './i18n'
 import type { Car, Facility, HomeContent, Photo, Service, Settings, Testimonial } from './types'
 
@@ -41,6 +42,7 @@ function toPhoto(media: any, fallbackAlt: string): Photo | null {
     card: size('card') || media.url,
     thumb: size('thumb') || size('card') || media.url,
     alt: str(media.alt) || fallbackAlt,
+    credit: sampleCredit(str(media.filename)),
   }
 }
 

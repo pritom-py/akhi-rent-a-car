@@ -54,6 +54,10 @@ const en = {
   available: 'Available',
   unavailable: 'Booked',
   photo_on_request: 'Photos available on request',
+  sample_photo: 'Sample photo',
+  sample_note: 'Sample photo of this model. The vehicle you receive may look different.',
+  photo_by: 'Photo',
+  photo_resized: 'resized',
 
   search_title: 'Find your vehicle',
   search_placeholder: 'Search Noah, Prado, HiAce, Axio…',
@@ -261,6 +265,10 @@ const bn: Record<Key, string> = {
   available: 'বুকিংযোগ্য',
   unavailable: 'বুকড',
   photo_on_request: 'ছবি চাইলে পাঠানো হবে',
+  sample_photo: 'নমুনা ছবি',
+  sample_note: 'এটি এই মডেলের নমুনা ছবি। আপনি যে গাড়িটি পাবেন সেটি দেখতে আলাদা হতে পারে।',
+  photo_by: 'ছবি',
+  photo_resized: 'আকার পরিবর্তিত',
 
   search_title: 'আপনার গাড়ি খুঁজুন',
   search_placeholder: 'নোয়া, প্রাডো, হায়েস, অ্যাক্সিও খুঁজুন…',

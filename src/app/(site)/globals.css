@@ -238,6 +238,10 @@ option { background: #121927; }
 .car-media { position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--surface-2); }
 .car-media::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(0deg, rgba(17, 25, 39, 0.95), transparent); pointer-events: none; }
 .car-media img { object-fit: cover; transition: transform 0.7s var(--ease); }
+.sample-tag { position: absolute; z-index: 1; right: 10px; bottom: 10px; padding: 2px 9px; border: 1px solid var(--line-strong); border-radius: 6px; background: rgba(6, 10, 17, 0.82); color: #fff; font-size: 0.7rem; font-weight: 700; }
+.photo-credit { margin: 0; color: #aab4c4; font-size: 0.8rem; line-height: 1.5; overflow-wrap: anywhere; }
+.photo-credit span { display: block; font-size: 0.74rem; }
+.photo-credit a { text-decoration: underline; }
 .car-card:hover .car-media img { transform: scale(1.06); }
 .car-flags { position: absolute; top: 0; inset-inline: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; pointer-events: none; }
 .ribbon { padding: 6px 13px; border-radius: 0 0 var(--radius-sm) 0; background: var(--gold); color: var(--ink); font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }

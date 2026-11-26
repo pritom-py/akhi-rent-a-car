@@ -1,5 +1,5 @@
 /** Slim, serialisable shapes the website works with (also what reaches client components). */
-export type Photo = { url: string; card: string; thumb: string; alt: string }
+export type Photo = { url: string; card: string; thumb: string; alt: string; credit?: import('./sample-photo').PhotoCredit | null }
 
 export type Car = {
   id: number
