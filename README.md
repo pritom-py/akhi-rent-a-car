@@ -35,6 +35,10 @@ Roles: **Super Admin** manages users and can delete inquiries. **Editor** manage
 
 ## Deploying to Vercel
 
+Each Vercel build first runs `scripts/prepare-db.ts`. If the build log shows `[database] BUILD STOPPED`, it gives the reason and the fix. The script creates tables in an empty database and applies new migrations to one that is managed by migrations. It leaves a development database unchanged. It does not load content.
+
+**If every page shows an error:** check that `POSTGRES_URL` on Vercel points to the database you loaded with content, then redeploy. A changed variable has no effect until you redeploy.
+
 1. Add **Neon Postgres** and a **Blob** store to the project. Without Blob (`BLOB_READ_WRITE_TOKEN`), photos cannot be uploaded on Vercel because its file system is read-only.
 2. Set `PAYLOAD_SECRET` and `NEXT_PUBLIC_SITE_URL` (the real domain).
 3. Set up the database. Payload never creates tables in production, so use one of these:
