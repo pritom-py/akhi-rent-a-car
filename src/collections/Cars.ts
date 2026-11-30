@@ -83,9 +83,7 @@ export const Cars: CollectionConfig = {
         {
           name: 'seats',
           type: 'number',
-          required: true,
-          defaultValue: 4,
-          admin: { description: 'Passenger seating capacity' },
+          admin: { description: 'Passenger seating capacity. Leave empty if not confirmed.' },
         },
         {
           name: 'luggage',
@@ -129,7 +127,7 @@ export const Cars: CollectionConfig = {
           type: 'number',
           label: 'Daily fare (BDT)',
           min: 0,
-          admin: { description: 'Leave empty to hide. With both fares empty the site shows "Price on Request".' },
+          admin: { description: 'Leave empty to hide. With both fares empty the site shows "Request a Quote".' },
         },
         {
           name: 'pricePerMonth',

@@ -94,14 +94,15 @@ export function CarCard({
 
       <div className="car-body">
         <p className="car-brand">
-          {car.brand} · {getCategoryLabel(car.category, locale)}
-          {car.years && <span>{car.years}</span>}
+          {car.brand}
+          <i className="car-cat">· {getCategoryLabel(car.category, locale)}</i>
+          {car.years && <span className="car-years">{car.years}</span>}
         </p>
         <h3 className="car-name">
           <Link href={href}>{car.name}</Link>
         </h3>
         <ul className="car-specs">
-          <li><Icon name="seat" size={15} /> {car.seats} {tr('seats')}</li>
+          {car.seats && <li><Icon name="seat" size={15} /> {car.seats} {tr('seats')}</li>}
           {car.transmission && <li><Icon name="gear" size={15} /> {tr(car.transmission === 'manual' ? 'manual' : 'auto')}</li>}
           {car.fuel && <li><Icon name="fuel" size={15} /> {fuelLabel(car.fuel, tr)}</li>}
           <li><Icon name="wheel" size={15} /> {tr(car.withDriver ? 'with_driver' : 'self_drive')}</li>
@@ -114,7 +115,9 @@ export function CarCard({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <WhatsAppIcon size={16} /> {tr('book_whatsapp')}
+            <WhatsAppIcon size={16} />
+            <span className="book-long">{tr('book_whatsapp')}</span>
+            <span className="book-short">{tr('book_short')}</span>
             <span className="sr-only">: {carTitle(car)}</span>
           </a>
           <Link href={href} className="car-more">

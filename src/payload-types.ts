@@ -161,9 +161,9 @@ export interface Car {
    */
   yearRange?: string | null;
   /**
-   * Passenger seating capacity
+   * Passenger seating capacity. Leave empty if not confirmed.
    */
-  seats: number;
+  seats?: number | null;
   /**
    * Luggage bags capacity
    */
@@ -175,7 +175,7 @@ export interface Car {
    */
   color?: string | null;
   /**
-   * Leave empty to hide. With both fares empty the site shows "Price on Request".
+   * Leave empty to hide. With both fares empty the site shows "Request a Quote".
    */
   pricePerDay?: number | null;
   /**

@@ -8,7 +8,7 @@ export type Car = {
   brand: string
   category: string
   years: string
-  seats: number
+  seats: number | null
   luggage: number | null
   transmission: string | null
   fuel: string | null

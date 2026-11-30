@@ -256,6 +256,7 @@ option { background: #121927; }
 .no-photo.is-compact .no-photo-brand { font-size: 0.55rem; line-height: 1.2; overflow-wrap: anywhere; }
 .car-body { display: flex; flex-direction: column; flex: 1; gap: 11px; padding: 14px 18px 12px; }
 .car-brand { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.car-cat { margin-left: -5px; font-style: normal; }
 .car-brand span { padding: 1px 8px; border: 1px solid var(--gold-line); border-radius: 5px; letter-spacing: 0.02em; color: var(--gold-light); }
 .car-name { margin-top: -5px; font-size: 1.12rem; }
 .car-name a:hover { color: var(--gold-light); }
@@ -272,6 +273,7 @@ option { background: #121927; }
 .fare-na { font-size: 0.8rem; color: var(--muted); }
 .fare-request { grid-column: 1 / -1; padding-block: 8px; font-weight: 800; color: var(--gold); }
 .car-actions { display: grid; gap: 2px; }
+.book-short { display: none; }
 .car-more { display: grid; place-items: center; min-height: 40px; font-size: 0.82rem; font-weight: 700; color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line-strong); }
 .car-more:hover { color: var(--gold-light); text-decoration-color: var(--gold); }
 
@@ -579,10 +581,6 @@ option { background: #121927; }
   .strip b { font-size: 0.96rem; }
   .strip span { font-size: 0.8rem; }
 
-  /* Featured vehicles swipe sideways instead of making a very long page. */
-  .car-grid.is-swipe { display: flex; gap: 14px; overflow-x: auto; margin-inline: -14px; padding: 8px 14px 14px; scroll-snap-type: x mandatory; scroll-padding-inline: 14px; scrollbar-width: none; overscroll-behavior-x: contain; }
-  .car-grid.is-swipe::-webkit-scrollbar { display: none; }
-  .car-grid.is-swipe > * { flex: 0 0 min(84%, 340px); scroll-snap-align: start; }
   .car-card:hover { transform: none; }
 
   .brand-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
@@ -592,11 +590,38 @@ option { background: #121927; }
 
   .how-panel { padding: 26px 16px 28px; }
   .split-cards, .form-grid, .fleet-selects { grid-template-columns: minmax(0, 1fr); }
-  .car-card .fares small { display: block; }
-  .car-media { aspect-ratio: 16 / 10; }
-  .car-media:has(> .no-photo) { aspect-ratio: 16 / 6.4; }
-  .car-media > .no-photo { gap: 6px; padding-top: 28px; }
-  .car-body { gap: 9px; padding: 12px 14px 8px; }
+  /* Every vehicle list shows two cards to a row. */
+  .car-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .car-media { aspect-ratio: 4 / 3; }
+  .car-media > .no-photo { gap: 6px; padding: 34px 8px 8px; }
+  .no-photo-label { display: none; }
+  .car-media .no-photo-brand { font-size: 0.95rem; }
+  .car-flags { flex-direction: column; gap: 0; }
+  .car-flags > span:empty { display: none; }
+  .car-flags .ribbon { padding: 3px 7px; font-size: 0.55rem; }
+  .car-flags .tag { align-self: flex-end; margin: 5px 5px 0 0; padding: 2px 6px; font-size: 0.58rem; }
+  .sample-tag { right: 5px; bottom: 5px; padding: 1px 6px; font-size: 0.56rem; }
+  .car-body { gap: 7px; padding: 9px 8px 8px; }
+  .car-brand { gap: 4px 6px; font-size: 0.6rem; letter-spacing: 0.06em; }
+  .car-brand .car-cat { display: none; }
+  .car-brand .car-years { padding-inline: 5px; }
+  .car-name { margin-top: -2px; font-size: 0.86rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .car-specs { gap: 2px 9px; font-size: 0.68rem; }
+  .car-specs li { gap: 3px; }
+  .car-specs svg { width: 12px; height: 12px; }
+  /* One fare per line; "/ day" and "/ month" stand in for the headings. */
+  .car-card .fares { grid-template-columns: minmax(0, 1fr); gap: 1px; padding-block: 7px; }
+  .car-card .fares > div { padding-inline: 0; border: 0; }
+  .car-card .fares dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .car-card .fares > div:has(.fare-na) { display: none; }
+  .car-card .fares b { font-size: 0.94rem; }
+  .car-card .fares small { font-size: 0.62rem; }
+  .car-card .fare-request { padding-block: 3px; font-size: 0.78rem; }
+  .car-actions .btn { width: 100%; min-height: 40px; gap: 5px; padding: 6px 4px; font-size: 0.74rem; }
+  .car-actions .btn svg { flex: none; width: 14px; height: 14px; }
+  .book-long { display: none; }
+  .book-short { display: inline; }
+  .car-more { min-height: 34px; font-size: 0.72rem; }
 
   /* Services sit two to a row; the whole card is the link. */
   .card-grid:has(> .service-card) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -626,7 +651,23 @@ option { background: #121927; }
   .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: -2px; padding: 3px 2px; scrollbar-width: none; }
   .chip { flex: none; }
 
-  .price-panel { padding: 14px; }
+  /* Vehicle page: edge-to-edge photo, then name and fares without scrolling far. */
+  .detail .breadcrumbs ol { flex-wrap: nowrap; white-space: nowrap; }
+  .detail .breadcrumbs li:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .detail-grid { gap: 16px; }
+  .detail-media > .gallery, .detail-media > .gallery-stage { margin-inline: calc(50% - 50vw); }
+  .detail-media .gallery-stage { border-inline: 0; border-radius: 0; }
+  .detail-media .gallery-arrow { width: 34px; height: 44px; background: rgba(6, 10, 17, 0.55); }
+  .detail-media .gallery-arrow.is-prev { left: 6px; }
+  .detail-media .gallery-arrow.is-next { right: 6px; }
+  .detail-media .gallery-expand { width: 38px; height: 38px; }
+  .detail-media .gallery-thumbs { padding-inline: 14px; scroll-padding-inline: 14px; }
+  .detail-media .gallery-thumbs button { flex-basis: 70px; height: 52px; }
+  .detail-media .photo-credit { padding-inline: 14px; font-size: 0.74rem; }
+  .detail-info h1 { font-size: clamp(1.35rem, 6.6vw, 1.9rem); overflow-wrap: anywhere; }
+  .price-panel { padding: 12px 10px; }
+  .price-panel .fares small { display: block; }
+  .detail .reserve { padding-block: 32px; }
   .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta-actions { display: grid; grid-template-columns: minmax(0, 1fr); }
 
@@ -650,14 +691,13 @@ option { background: #121927; }
 
 @media (max-width: 380px) {
   .container { width: calc(100% - 24px); }
-  .car-grid.is-swipe { margin-inline: -12px; padding-inline: 12px; scroll-padding-inline: 12px; }
+  .detail-media .gallery-thumbs, .detail-media .photo-credit { padding-inline: 12px; }
   .logo-swoosh { width: 70px; height: 14px; }
   .logo-name { font-size: 0.66rem; }
   .lang a { min-width: 32px; }
   .menu-btn { width: 40px; height: 40px; }
   .searchbar { grid-template-columns: minmax(0, 1fr); }
   .offer-actions { grid-template-columns: minmax(0, 1fr); }
-  .fares b { font-size: 1.02rem; }
   .price-panel .fares b { font-size: 1.18rem; }
   .action-bar { gap: 5px; padding-inline: 7px; }
   .action-bar a { gap: 4px; font-size: 0.72rem; }
@@ -670,6 +710,18 @@ option { background: #121927; }
   .hero-slide.is-leaving { visibility: hidden; }
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+@media (max-width: 340px) {
+  .container { width: calc(100% - 18px); }
+  .car-grid { gap: 8px; }
+  .car-body { padding-inline: 6px; }
+  .car-card .fares b { font-size: 0.86rem; }
+}
+
+/* Four similar vehicles fill two rows of two; wide screens fit three in one row. */
+@media (min-width: 961px) {
+  .similar-grid > :nth-child(n + 4) { display: none; }
+}
+
 @media print {
   .header, .footer, .action-bar, .wa-fab, .drawer, .reserve { display: none !important; }
 }

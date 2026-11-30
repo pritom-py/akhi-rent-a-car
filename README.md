@@ -33,6 +33,8 @@ Changes appear on the website immediately. Booking requests arrive under **Leads
 
 Roles: **Super Admin** manages users and can delete inquiries. **Editor** manages content, vehicles and inquiry status.
 
+**Client photos:** files named `akhi-*.jpg` are the company’s own pictures. `scripts/data/client-photos.json` records which vehicle each one belongs to (`source` is the number of the file as received). The first entry is the main photo.
+
 **Sample photos:** photos named `model-*.jpg` come from Wikimedia Commons and are not the company’s own cars. The site labels them and shows the author and license (`src/lib/photo-credits.json`). To replace one, upload a real photo under a different file name in the admin panel. `npm run seed -- --add-photos` gives photos to existing vehicles that have none.
 
 ## Deploying to Vercel

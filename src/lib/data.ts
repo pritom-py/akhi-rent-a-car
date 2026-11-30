@@ -56,7 +56,7 @@ function toCar(d: any): Car {
     brand: str(d.brand),
     category: str(d.category),
     years: str(d.yearRange) || (d.year ? String(d.year) : ''),
-    seats: d.seats ?? 4,
+    seats: num(d.seats),
     luggage: num(d.luggage),
     transmission: d.transmission || null,
     fuel: d.fuel || null,
@@ -92,7 +92,7 @@ export async function getCar(locale: Locale, slug: string) {
   return (await getCars(locale)).find((c) => c.slug === slug) ?? null
 }
 
-export async function getSimilarCars(locale: Locale, car: Car, limit = 3) {
+export async function getSimilarCars(locale: Locale, car: Car, limit = 4) {
   const others = (await getCars(locale)).filter((c) => c.id !== car.id)
   const score = (c: Car) => (c.category === car.category ? 4 : 0) + (c.brand === car.brand ? 2 : 0) + (c.photo ? 1 : 0)
   return others.sort((a, b) => score(b) - score(a)).slice(0, limit)

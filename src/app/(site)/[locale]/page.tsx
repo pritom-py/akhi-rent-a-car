@@ -128,7 +128,7 @@ export default async function Home({ params }: Props) {
             title={tr('featured_title')}
             text={tr('featured_sub')}
           />
-          <div className="car-grid is-swipe">
+          <div className="car-grid">
             {showcase.map((car) => <CarCard key={car.id} car={car} locale={locale} whatsapp={s.whatsapp} />)}
           </div>
           <nav className="brand-strip" aria-label={tr('brands_title')}>

@@ -124,10 +124,10 @@ async function run() {
       collection: 'cars',
       locale: 'en',
       data: {
-        slug: c.slug, brand: c.brand, category: c.category, accent: 'gold', yearRange: c.yearRange, seats: c.seats,
+        slug: c.slug, brand: c.brand, category: c.category, accent: 'gold', yearRange: c.yearRange, seats: c.seats ?? null,
         luggage: null, transmission: null, fuel: c.fuel ?? null, color: c.color?.en,
         pricePerDay: c.pricePerDay ?? null, pricePerMonth: c.pricePerMonth ?? null,
-        withDriver: true, available: true, featured: Boolean(c.featured), status: 'published', order: (i + 1) * 10,
+        withDriver: true, available: true, featured: Boolean(c.featured), status: 'published', order: c.order ?? (i + 1) * 10,
         image: photos[0] ?? null,
         gallery: photos.slice(1).map((image) => ({ image })),
         name: c.name.en, description: desc.en,

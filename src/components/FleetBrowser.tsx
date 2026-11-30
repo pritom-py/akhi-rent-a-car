@@ -200,7 +200,7 @@ export function FleetBrowser({
                   </th>
                   <td data-label={tr('model_year')}>{car.years || '—'}</td>
                   <td data-label={tr('category_label')}>{getCategoryLabel(car.category, locale)}</td>
-                  <td data-label={tr('seats_label')}>{car.seats}</td>
+                  <td data-label={tr('seats_label')}>{car.seats ?? '—'}</td>
                   <td data-label={tr('daily_fare')}>{car.pricePerDay ? <b>{money(car.pricePerDay)}</b> : tr('price_on_request')}</td>
                   <td data-label={tr('monthly_fare')}>{car.pricePerMonth ? <b>{money(car.pricePerMonth)}</b> : tr('price_on_request')}</td>
                   <td>

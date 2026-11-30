@@ -52,7 +52,7 @@ export default async function CarPage({ params }: Props) {
   const waUrl = carWhatsAppUrl(s.whatsapp, car, locale)
 
   const specs = ([
-    ['seat', tr('seats_label'), String(car.seats)],
+    ['seat', tr('seats_label'), car.seats ? String(car.seats) : ''],
     ['calendar', tr('model_year'), car.years],
     ['bag', tr('bags'), car.luggage ? String(car.luggage) : ''],
     ['gear', tr('gearbox'), car.transmission ? tr(car.transmission === 'manual' ? 'manual' : 'auto') : ''],
@@ -153,7 +153,7 @@ export default async function CarPage({ params }: Props) {
       {similar.length > 0 && (
         <section className="section">
           <SectionHead title={tr('similar_title')} action={{ href: `/${locale}/fleet`, label: tr('view_all') }} />
-          <div className="car-grid">
+          <div className="car-grid similar-grid">
             {similar.map((c) => <CarCard key={c.id} car={c} locale={locale} whatsapp={s.whatsapp} />)}
           </div>
         </section>
