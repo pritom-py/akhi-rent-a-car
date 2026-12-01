@@ -7,8 +7,9 @@ import { Logo } from './Logo'
 import { LangSwitch } from './LangSwitch'
 import { Icon, WhatsAppIcon } from './Icons'
 import { t, type Locale } from '@/lib/i18n'
-import { telHref } from '@/lib/site'
+import { telHref, whatsappUrl } from '@/lib/site'
 import { greetingUrl } from '@/lib/format'
+import { saleWhatsAppText } from '@/lib/sales'
 import type { Photo } from '@/lib/types'
 
 export function Header({
@@ -100,6 +101,13 @@ export function Header({
             <a className="header-phone" href={telHref(phone)} aria-label={`${tr('call_now')} ${phone}`}>
               <Icon name="phone" />
             </a>
+            <Link
+              className="btn btn-sm header-sale"
+              href={`/${locale}/buy-a-car`}
+              aria-current={isActive('/buy-a-car') ? 'page' : undefined}
+            >
+              <Icon name="tag" size={16} /> {tr('buy_a_car')}
+            </Link>
             <Link className="btn btn-gold btn-sm header-cta" href={`/${locale}/contact`}>
               {tr('book_now')}
             </Link>
@@ -123,7 +131,12 @@ export function Header({
           {links}
         </nav>
         <div className="container drawer-actions">
-          <a className="btn btn-wa" href={greetingUrl(whatsapp, locale)} target="_blank" rel="noopener noreferrer">
+          <Link className="btn header-sale is-drawer" href={`/${locale}/buy-a-car`} onClick={() => setOpen(false)}>
+            <Icon name="tag" /> {tr('buy_a_car')}
+          </Link>
+          <a
+            className="btn btn-wa"
+            href={isActive('/buy-a-car') ? whatsappUrl(whatsapp, saleWhatsAppText(locale)) : greetingUrl(whatsapp, locale)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon /> {tr('whatsapp_chat')}
           </a>
           <a className="btn btn-outline" href={telHref(phone)}>

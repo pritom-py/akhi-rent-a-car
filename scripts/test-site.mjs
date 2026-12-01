@@ -95,6 +95,17 @@ async function main() {
   }
   check(Boolean(first), 'vehicle ids returned')
 
+  // ---- car sales stays private where it must, and separate from rentals
+  check((await get('/en/buy-a-car')).status === 200 && (await get('/bn/buy-a-car')).status === 200, 'Buy a Car pages load')
+  check((await get('/buy-a-car')).headers.get('location')?.endsWith('/en/buy-a-car'), '/buy-a-car redirects')
+  const saleList = await (await get('/api/sales-cars?limit=100&depth=0')).json()
+  check(saleList.docs.every((c) => ['available', 'reserved', 'sold'].includes(c.status)), 'public sales API shows published cars only')
+  check([401, 403].includes((await get('/api/sales-inquiries')).status), 'anonymous cannot read sales inquiries')
+  for (const [method, path] of [['POST', '/api/sales-cars'], ['POST', '/api/sales-inquiries'], ['DELETE', '/api/sales-cars/999999999']]) {
+    const res = await get(path, { method, headers: { 'content-type': 'application/json' }, body: method === 'POST' ? '{}' : undefined })
+    check([401, 403].includes(res.status), `anonymous cannot ${method} ${path} (got ${res.status})`)
+  }
+
   // ---- SEO files, admin and headers
   const sitemap = await (await get('/sitemap.xml')).text()
   check(cars.docs.every((c) => sitemap.includes(`/en/fleet/${c.slug}<`) && sitemap.includes(`/bn/fleet/${c.slug}<`)), 'sitemap lists every vehicle')

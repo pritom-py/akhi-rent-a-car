@@ -22,7 +22,7 @@ export const isDbConfigured = () => {
  * edits appear at once. The time limit covers writes made outside the web server.
  * Errors are never cached; they surface in the route's error boundary.
  */
-function query<T>(key: string, run: (locale: Locale) => Promise<T>) {
+export function query<T>(key: string, run: (locale: Locale) => Promise<T>) {
   const cached = unstable_cache(run, [key], { tags: [CONTENT_TAG], revalidate: 60 })
   return cache(async (locale: Locale): Promise<T> => {
     await connection()
@@ -34,7 +34,7 @@ function query<T>(key: string, run: (locale: Locale) => Promise<T>) {
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
 const num = (v: unknown) => (typeof v === 'number' && v > 0 ? v : null)
 
-function toPhoto(media: any, fallbackAlt: string): Photo | null {
+export function toPhoto(media: any, fallbackAlt: string): Photo | null {
   if (!media || typeof media !== 'object' || !media.url) return null
   const size = (name: string) => media.sizes?.[name]?.url as string | undefined
   return {

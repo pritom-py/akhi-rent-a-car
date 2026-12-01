@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { Manrope, Noto_Sans_Bengali, Sora } from 'next/font/google'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
-import { QuickActions } from '@/components/Blocks'
+import { QuickActions } from '@/components/QuickActions'
 import { JsonLd } from '@/components/JsonLd'
 import { Reveal } from '@/components/Reveal'
 import { getSettings } from '@/lib/data'
@@ -43,7 +43,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
         <Header locale={locale} siteName={s.siteName} logo={s.logo} phone={s.phone} whatsapp={s.whatsapp} />
         <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer locale={locale} s={s} />
-        <QuickActions locale={locale} s={s} />
+        <QuickActions locale={locale} phone={s.phone} whatsapp={s.whatsapp} />
         <Reveal />
         <JsonLd
           data={{

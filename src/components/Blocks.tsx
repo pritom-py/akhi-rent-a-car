@@ -142,21 +142,3 @@ export async function CtaBand({ locale, s }: { locale: Locale; s: Settings }) {
     </section>
   )
 }
-
-/** Call and WhatsApp stay one tap away: a bottom bar on phones, a floating button on larger screens. */
-export function QuickActions({ locale, s }: { locale: Locale; s: Settings }) {
-  const tr = t(locale)
-  const wa = greetingUrl(s.whatsapp, locale)
-  return (
-    <>
-      <nav className="action-bar" aria-label={tr('footer_contact')}>
-        <a href={telHref(s.phone)}><Icon name="phone" /> {tr('call_now')}</a>
-        <a href={wa} className="is-wa" target="_blank" rel="noopener noreferrer"><WhatsAppIcon /> {tr('whatsapp')}</a>
-        <Link href={`/${locale}/contact`} className="is-gold"><Icon name="calendar" /> {tr('book_now')}</Link>
-      </nav>
-      <a className="wa-fab" href={wa} target="_blank" rel="noopener noreferrer" aria-label={tr('whatsapp_chat')}>
-        <WhatsAppIcon size={28} />
-      </a>
-    </>
-  )
-}

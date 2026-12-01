@@ -68,6 +68,8 @@ export interface Config {
   blocks: {};
   collections: {
     cars: Car;
+    'sales-cars': SalesCar;
+    'sales-inquiries': SalesInquiry;
     services: Service;
     facilities: Facility;
     testimonials: Testimonial;
@@ -82,6 +84,8 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     cars: CarsSelect<false> | CarsSelect<true>;
+    'sales-cars': SalesCarsSelect<false> | SalesCarsSelect<true>;
+    'sales-inquiries': SalesInquiriesSelect<false> | SalesInquiriesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
@@ -307,6 +311,109 @@ export interface Service {
   createdAt: string;
 }
 /**
+ * Cars offered for sale on the “Buy a Car” page. This list is separate from the rental fleet (Catalog → Vehicles).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sales-cars".
+ */
+export interface SalesCar {
+  id: number;
+  /**
+   * e.g. Toyota Axio X. The model year is added automatically.
+   */
+  title: string;
+  /**
+   * Web address. Leave empty to create it from the title and model year.
+   */
+  slug: string;
+  brand: string;
+  model: string;
+  category: 'sedan' | 'hatchback' | 'suv' | 'microbus' | 'luxury' | 'pickup' | 'bus' | 'other';
+  /**
+   * Leave empty if not confirmed.
+   */
+  modelYear?: number | null;
+  /**
+   * Leave empty if unregistered or not confirmed.
+   */
+  registrationYear?: number | null;
+  /**
+   * Leave empty to show “Price on Request”.
+   */
+  price?: number | null;
+  mileage?: number | null;
+  engineCc?: number | null;
+  color?: string | null;
+  fuel?: ('octane' | 'petrol' | 'diesel' | 'hybrid' | 'cng' | 'lpg' | 'electric') | null;
+  transmission?: ('auto' | 'manual') | null;
+  condition?: ('new' | 'reconditioned' | 'used') | null;
+  /**
+   * Shown on the listing card and first in the gallery.
+   */
+  image?: (number | null) | Media;
+  /**
+   * Drag rows to change the order.
+   */
+  gallery?:
+    | {
+        image: number | Media;
+        id?: string | null;
+      }[]
+    | null;
+  description?: string | null;
+  /**
+   * Confirmed features only
+   */
+  features?:
+    | {
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Publishes, hides, reserves or marks the car as sold.
+   */
+  status: 'draft' | 'available' | 'reserved' | 'sold' | 'unpublished';
+  /**
+   * Shown first on the Buy a Car page.
+   */
+  featured?: boolean | null;
+  viewingAvailable?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Purchase enquiries from the “Buy a Car” pages. Rental bookings are under Leads → Inquiries.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sales-inquiries".
+ */
+export interface SalesInquiry {
+  id: number;
+  /**
+   * Empty for general enquiries.
+   */
+  vehicle?: (number | null) | SalesCar;
+  /**
+   * Kept even if the listing is later deleted.
+   */
+  vehicleTitle?: string | null;
+  name: string;
+  phone: string;
+  email?: string | null;
+  contactMethod: 'phone' | 'whatsapp' | 'email';
+  viewingRequested?: boolean | null;
+  viewingDate?: string | null;
+  message?: string | null;
+  status: 'pending' | 'contacted' | 'completed' | 'closed';
+  /**
+   * Visible to staff only. Customers never see this.
+   */
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "facilities".
  */
@@ -442,6 +549,14 @@ export interface PayloadLockedDocument {
         value: number | Car;
       } | null)
     | ({
+        relationTo: 'sales-cars';
+        value: number | SalesCar;
+      } | null)
+    | ({
+        relationTo: 'sales-inquiries';
+        value: number | SalesInquiry;
+      } | null)
+    | ({
         relationTo: 'services';
         value: number | Service;
       } | null)
@@ -546,6 +661,64 @@ export interface CarsSelect<T extends boolean = true> {
         id?: T;
       };
   services?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sales-cars_select".
+ */
+export interface SalesCarsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  brand?: T;
+  model?: T;
+  category?: T;
+  modelYear?: T;
+  registrationYear?: T;
+  price?: T;
+  mileage?: T;
+  engineCc?: T;
+  color?: T;
+  fuel?: T;
+  transmission?: T;
+  condition?: T;
+  image?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        id?: T;
+      };
+  description?: T;
+  features?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  status?: T;
+  featured?: T;
+  viewingAvailable?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sales-inquiries_select".
+ */
+export interface SalesInquiriesSelect<T extends boolean = true> {
+  vehicle?: T;
+  vehicleTitle?: T;
+  name?: T;
+  phone?: T;
+  email?: T;
+  contactMethod?: T;
+  viewingRequested?: T;
+  viewingDate?: T;
+  message?: T;
+  status?: T;
+  internalNotes?: T;
   updatedAt?: T;
   createdAt?: T;
 }

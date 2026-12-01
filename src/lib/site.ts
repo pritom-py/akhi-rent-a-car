@@ -1,4 +1,10 @@
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '')
+const configured = process.env.NEXT_PUBLIC_SITE_URL || ''
+// Vercel sets this on the server. It rescues a deployment where NEXT_PUBLIC_SITE_URL is
+// missing or still says localhost, which would break shared links and search listings.
+const hosted = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const usable = configured && !/\/\/(localhost|127\.0\.0\.1)\b/.test(configured)
+
+export const SITE_URL = (usable ? configured : hosted ? `https://${hosted}` : configured || 'http://localhost:3000').replace(/\/$/, '')
 
 /**
  * Business contact details used only if Site Settings cannot be read, so visitors

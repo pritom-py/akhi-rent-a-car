@@ -33,7 +33,12 @@ const nextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
   async redirects() {
-    return [{ source: '/', destination: '/en', permanent: false }]
+    return [
+      { source: '/', destination: '/en', permanent: false },
+      // Short addresses for the car sales pages.
+      { source: '/buy-a-car', destination: '/en/buy-a-car', permanent: false },
+      { source: '/buy-a-car/:slug', destination: '/en/buy-a-car/:slug', permanent: false },
+    ]
   },
 }
 

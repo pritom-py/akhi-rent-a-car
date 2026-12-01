@@ -37,6 +37,23 @@ Roles: **Super Admin** manages users and can delete inquiries. **Editor** manage
 
 **Sample photos:** photos named `model-*.jpg` come from Wikimedia Commons and are not the company’s own cars. The site labels them and shows the author and license (`src/lib/photo-credits.json`). To replace one, upload a real photo under a different file name in the admin panel. `npm run seed -- --add-photos` gives photos to existing vehicles that have none.
 
+## Car sales (“Buy a Car”)
+
+A second, smaller service at `/en/buy-a-car`, kept apart from the rental fleet: it has its own collections and its own inquiry list.
+
+| Task | Where in `/admin` → Car Sales |
+| --- | --- |
+| Add a car | **Sales Vehicles → Create New**. Title, brand, model and type are required. Leave anything unverified empty; it is hidden on the site. |
+| Publish | Set **Status** to *Available*. It appears at once, with no redeploy. |
+| Reserve / sell | *Reserved* still accepts inquiries. *Sold* shows as Sold and accepts none. |
+| Hide or archive | *Draft* or *Unpublished*. **⋮ → Delete** removes it after a confirmation; its inquiries are kept. |
+| Purchase inquiries | **Sales Inquiries**: status and internal notes. Rental bookings stay under Leads → Inquiries. |
+
+With no published car, the page shows “Cars for Sale — Coming Soon”. The dashboard shows live counts.
+To sell a car that is also rented out, create a separate sales listing for it (the same photos can be reused).
+
+**Testing without touching real data:** set `PAYLOAD_DB_SCHEMA` to a separate Postgres schema prepared from `src/migrations`. Never set it in production.
+
 ## Deploying to Vercel
 
 Each Vercel build first runs `scripts/prepare-db.ts`. If the build log shows `[database] BUILD STOPPED`, it gives the reason and the fix. The script creates tables in an empty database and applies new migrations to one that is managed by migrations. It leaves a development database unchanged. It does not load content.

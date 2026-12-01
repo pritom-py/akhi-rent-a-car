@@ -43,6 +43,7 @@ export async function Footer({ locale, s }: { locale: Locale; s: Settings }) {
           <h2 className="footer-title">{tr('footer_explore')}</h2>
           <ul>
             <li><Link href={`/${locale}/fleet`}>{tr('nav_fleet')}</Link></li>
+            <li><Link href={`/${locale}/buy-a-car`}>{tr('buy_a_car')}</Link></li>
             {services.slice(0, 4).map((x) => (
               <li key={x.slug}><Link href={`/${locale}/services/${x.slug}`}>{x.title}</Link></li>
             ))}

@@ -12,6 +12,8 @@ import { Services } from './collections/Services'
 import { Facilities } from './collections/Facilities'
 import { Testimonials } from './collections/Testimonials'
 import { Inquiries } from './collections/Inquiries'
+import { SalesCars } from './collections/SalesCars'
+import { SalesInquiries } from './collections/SalesInquiries'
 import { SiteSettings } from './globals/SiteSettings'
 import { Home } from './globals/Home'
 
@@ -26,6 +28,9 @@ const hasDb = Boolean(
     dbUrl.trim() !== '',
 )
 
+// For isolated testing only: points the app at a separate Postgres schema. Leave unset in production.
+const testSchema = process.env.PAYLOAD_DB_SCHEMA || ''
+
 const secret = process.env.PAYLOAD_SECRET || ''
 if (process.env.NODE_ENV === 'production' && hasDb && (!secret || secret === 'change-me')) {
   throw new Error('PAYLOAD_SECRET must be set to a long random value in production.')
@@ -37,8 +42,9 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' — New Akhi Rent-a-Car Admin' },
+    components: { beforeDashboard: ['/components/admin/SalesSummary#SalesSummary'] },
   },
-  collections: [Cars, Services, Facilities, Testimonials, Inquiries, Media, Users],
+  collections: [Cars, SalesCars, SalesInquiries, Services, Facilities, Testimonials, Inquiries, Media, Users],
   globals: [Home, SiteSettings],
   localization: {
     locales: [
@@ -56,13 +62,16 @@ export default buildConfig({
     pool: { connectionString: hasDb ? dbUrl : '' },
     // Payload only ever pushes the schema outside production. Production databases
     // are set up with migrations (`npm run db:migrate`).
-    push: hasDb && process.env.PAYLOAD_PUSH !== 'false',
+    push: hasDb && !testSchema && process.env.PAYLOAD_PUSH !== 'false',
+    schemaName: testSchema || undefined,
     migrationDir: path.resolve(dirname, 'migrations'),
   }),
   plugins: [
     vercelBlobStorage({
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },
+      // The browser uploads straight to Blob: Vercel rejects request bodies over about 4.5 MB.
+      clientUploads: true,
       token: process.env.BLOB_READ_WRITE_TOKEN || '',
     }),
   ],
