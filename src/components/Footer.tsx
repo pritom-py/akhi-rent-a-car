@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Logo } from './Logo'
 import { Icon, WhatsAppIcon } from './Icons'
 import { t, type Locale } from '@/lib/i18n'
-import { telHref } from '@/lib/site'
+import { mapUrl, telHref } from '@/lib/site'
 import { greetingUrl } from '@/lib/format'
 import { getCars, getServices } from '@/lib/data'
 import { categoryOptions } from '@/lib/categories'
@@ -66,12 +66,19 @@ export async function Footer({ locale, s }: { locale: Locale; s: Settings }) {
         <div>
           <h2 className="footer-title">{tr('footer_contact')}</h2>
           <address>
+            {s.contactPerson && <span><Icon name="seat" /> {s.contactPerson}</span>}
             <a href={telHref(s.phone)}><Icon name="phone" /> {s.phone}</a>
             <a href={greetingUrl(s.whatsapp, locale)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon /> {tr('whatsapp')}
             </a>
             <a href={`mailto:${s.email}`}><Icon name="mail" /> {s.email}</a>
-            <span><Icon name="pin" /> {s.address}</span>
+            <a href={mapUrl(s.address, s.mapLocation)} target="_blank" rel="noopener noreferrer">
+              <Icon name="pin" />
+              <span>
+                {s.address}
+                {s.landmark && <span className="footer-landmark">{tr('contact_landmark')}: {s.landmark}</span>}
+              </span>
+            </a>
             {s.hours && <span><Icon name="clock" /> {s.hours}</span>}
           </address>
         </div>

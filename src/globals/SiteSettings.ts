@@ -35,14 +35,14 @@ export const SiteSettings: GlobalConfig = {
         {
           name: 'phone',
           type: 'text',
-          defaultValue: '+880 1625-347735',
+          defaultValue: '+880 1716-683178',
           admin: { description: 'Public phone number shown to visitors' },
         },
         {
           name: 'whatsapp',
           type: 'text',
-          defaultValue: '8801625347735',
-          admin: { description: 'WhatsApp number in digits with country code (e.g. 8801625347735)' },
+          defaultValue: '8801716683178',
+          admin: { description: 'WhatsApp number in digits with country code (e.g. 8801716683178)' },
         },
         {
           name: 'email',
@@ -59,13 +59,37 @@ export const SiteSettings: GlobalConfig = {
           name: 'address',
           type: 'text',
           localized: true,
-          defaultValue: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)',
+          defaultValue: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh',
         },
         {
           name: 'hours',
           type: 'text',
           localized: true,
           admin: { description: 'Opening hours. Hidden on the website while empty.' },
+        },
+      ],
+    },
+    {
+      type: 'row',
+      fields: [
+        {
+          name: 'contactPerson',
+          type: 'text',
+          localized: true,
+          admin: { description: 'Shown with the phone number. Hidden while empty.' },
+        },
+        {
+          name: 'landmark',
+          type: 'text',
+          localized: true,
+          admin: { description: 'Shown under the address. Hidden while empty.' },
+        },
+        {
+          name: 'mapLocation',
+          type: 'text',
+          validate: (value: unknown) =>
+            !value || /^\s*-?\d{1,2}\.\d+\s*,\s*-?\d{1,3}\.\d+\s*$/.test(String(value)) || 'Use "latitude, longitude", e.g. 23.7805, 90.4142',
+          admin: { description: 'Map pin as "latitude, longitude". Empty: the map searches for the address text.' },
         },
       ],
     },

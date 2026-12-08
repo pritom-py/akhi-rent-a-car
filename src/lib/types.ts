@@ -65,6 +65,9 @@ export type Settings = {
   whatsapp: string
   email: string
   address: string
+  contactPerson: string
+  landmark: string
+  mapLocation: string
   hours: string
   footerText: string
   metaTitle: string

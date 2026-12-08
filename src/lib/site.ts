@@ -12,10 +12,24 @@ export const SITE_URL = (usable ? configured : hosted ? `https://${hosted}` : co
  */
 export const CONTACT_DEFAULTS = {
   siteName: 'New Akhi Rent-a-Car',
-  phone: '+880 1625-347735',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '8801625347735',
+  phone: '+880 1716-683178',
+  whatsapp: '8801716683178',
   email: 'akhicarrental77@gmail.com',
-  address: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)',
+  address: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh',
+  contactPerson: 'Md. Joynal Abedin',
+  landmark: 'Sundarban Courier Service Building',
+  mapLocation: '23.7804944, 90.4142491',
+}
+
+/** "latitude, longitude" from Site Settings as numbers, or null. */
+export const parsePin = (value: string) => {
+  const [lat, lng] = value.split(',').map(Number)
+  return value.includes(',') && Number.isFinite(lat) && Number.isFinite(lng) ? { lat, lng } : null
+}
+
+export const mapUrl = (address: string, mapLocation: string) => {
+  const pin = parsePin(mapLocation)
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pin ? `${pin.lat},${pin.lng}` : address)}`
 }
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`

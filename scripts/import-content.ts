@@ -191,6 +191,7 @@ async function run() {
       locale: 'en',
       data: {
         siteName: SETTINGS.siteName, phone: SETTINGS.phone, whatsapp: SETTINGS.whatsapp, email: SETTINGS.email,
+        contactPerson: SETTINGS.contactPerson.en, landmark: SETTINGS.landmark.en, mapLocation: SETTINGS.mapLocation,
         tagline: SETTINGS.tagline.en, address: SETTINGS.address.en, footerText: SETTINGS.footerText.en,
         hours: '', socials: { facebook: '' },
         seo: { metaTitle: SETTINGS.metaTitle.en, metaDescription: SETTINGS.metaDescription.en },
@@ -200,6 +201,7 @@ async function run() {
       slug: 'site-settings',
       locale: 'bn',
       data: {
+        contactPerson: SETTINGS.contactPerson.bn, landmark: SETTINGS.landmark.bn,
         tagline: SETTINGS.tagline.bn, address: SETTINGS.address.bn, footerText: SETTINGS.footerText.bn,
         seo: { metaTitle: SETTINGS.metaTitle.bn, metaDescription: SETTINGS.metaDescription.bn },
       },

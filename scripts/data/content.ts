@@ -118,11 +118,14 @@ export const WHY_US: { icon: string; title: L; text: L }[] = [
 
 export const SETTINGS = {
   siteName: 'New Akhi Rent-a-Car',
-  phone: '+880 1625-347735',
-  whatsapp: '8801625347735',
+  phone: '+880 1716-683178',
+  whatsapp: '8801716683178',
   email: 'akhicarrental77@gmail.com',
   tagline: l('Daily and monthly car rental in Dhaka', 'ঢাকায় দৈনিক ও মাসিক কার রেন্টাল'),
-  address: l('Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)', 'গুলশান গ্যারেজ, 2/W, বাসা: CWS (C), 8, সাউথ এভিনিউ, গুলশান ১, ঢাকা-১২১২, বাংলাদেশ (সুন্দরবন কুরিয়ার সার্ভিস বিল্ডিং)'),
+  address: l('Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh', 'গুলশান গ্যারেজ, 2/W, বাসা: CWS (C), 8, সাউথ এভিনিউ, গুলশান ১, ঢাকা-১২১২, বাংলাদেশ'),
+  contactPerson: l('Md. Joynal Abedin', 'মো: জয়নাল আবেদীন'),
+  landmark: l('Sundarban Courier Service Building', 'সুন্দরবন কুরিয়ার সার্ভিস বিল্ডিং'),
+  mapLocation: '23.7804944, 90.4142491',
   footerText: l(
     'Cars, microbuses, SUVs, luxury cars and pickups on daily and monthly rental.',
     'দৈনিক ও মাসিক ভাড়ায় কার, মাইক্রোবাস, এসইউভি, লাক্সারি গাড়ি ও পিকআপ।',

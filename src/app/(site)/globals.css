@@ -472,6 +472,7 @@ option { background: #121927; }
 .footer address { display: grid; gap: 10px; color: var(--muted); }
 .footer address > * { display: flex; align-items: flex-start; gap: 10px; min-height: 30px; overflow-wrap: anywhere; }
 .footer address svg { flex: none; margin-top: 4px; color: var(--gold); }
+.footer-landmark { display: block; margin-top: 4px; }
 .footer-bottom { padding-block: 18px; border-top: 1px solid var(--line); text-align: center; font-size: 0.8rem; color: var(--muted); }
 
 /* Quick actions */

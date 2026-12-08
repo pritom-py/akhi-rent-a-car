@@ -970,7 +970,7 @@ export interface SiteSetting {
    */
   phone?: string | null;
   /**
-   * WhatsApp number in digits with country code (e.g. 8801625347735)
+   * WhatsApp number in digits with country code (e.g. 8801716683178)
    */
   whatsapp?: string | null;
   /**
@@ -982,6 +982,18 @@ export interface SiteSetting {
    * Opening hours. Hidden on the website while empty.
    */
   hours?: string | null;
+  /**
+   * Shown with the phone number. Hidden while empty.
+   */
+  contactPerson?: string | null;
+  /**
+   * Shown under the address. Hidden while empty.
+   */
+  landmark?: string | null;
+  /**
+   * Map pin as "latitude, longitude". Empty: the map searches for the address text.
+   */
+  mapLocation?: string | null;
   socials?: {
     facebook?: string | null;
     instagram?: string | null;
@@ -1053,6 +1065,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   email?: T;
   address?: T;
   hours?: T;
+  contactPerson?: T;
+  landmark?: T;
+  mapLocation?: T;
   socials?:
     | T
     | {

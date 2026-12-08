@@ -6,7 +6,7 @@ import { getSettings } from '@/lib/data'
 import { inquiryOptions } from '@/lib/inquiry-options'
 import { t, toLocale } from '@/lib/i18n'
 import { greetingUrl } from '@/lib/format'
-import { telHref } from '@/lib/site'
+import { mapUrl, telHref } from '@/lib/site'
 import { pageMetadata } from '@/lib/seo'
 
 type Props = { params: Promise<{ locale: string }> }
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const locale = toLocale((await params).locale)
   const tr = t(locale)
   const s = await getSettings(locale)
-  return pageMetadata({ locale, path: '/contact', title: tr('contact_title'), description: `${tr('contact_sub')} ${s.phone} · ${s.address}`, siteName: s.siteName })
+  return pageMetadata({ locale, path: '/contact', title: tr('contact_title'), description: [`${tr('contact_sub')} ${[s.contactPerson, s.phone].filter(Boolean).join(', ')}`, s.address, s.landmark].filter(Boolean).join(' · '), siteName: s.siteName })
 }
 
 export default async function Contact({ params }: Props) {
@@ -29,6 +29,12 @@ export default async function Contact({ params }: Props) {
       <section className="container page-body contact-grid">
         <div className="contact-list">
           <h2 className="sr-only">{tr('footer_contact')}</h2>
+          {s.contactPerson && (
+            <div>
+              <Icon name="seat" size={22} />
+              <span><small>{tr('contact_person')}</small><b>{s.contactPerson}</b></span>
+            </div>
+          )}
           <a href={telHref(s.phone)}>
             <Icon name="phone" size={22} />
             <span><small>{tr('contact_phone')}</small><b>{s.phone}</b></span>
@@ -41,9 +47,12 @@ export default async function Contact({ params }: Props) {
             <Icon name="mail" size={22} />
             <span><small>{tr('contact_email')}</small><b>{s.email}</b></span>
           </a>
-          <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}`} target="_blank" rel="noopener noreferrer">
+          <a href={mapUrl(s.address, s.mapLocation)} target="_blank" rel="noopener noreferrer">
             <Icon name="pin" size={22} />
-            <span><small>{tr('contact_address')}</small><b>{s.address}</b><small>{tr('open_map')} →</small></span>
+            <span><small>{tr('contact_address')}</small><b>{s.address}</b>
+              {s.landmark && <small>{tr('contact_landmark')}: {s.landmark}</small>}
+              <small>{tr('open_map')} →</small>
+            </span>
           </a>
           {s.hours && (
             <div>

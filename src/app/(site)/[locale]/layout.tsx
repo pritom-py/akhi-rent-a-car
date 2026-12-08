@@ -8,7 +8,7 @@ import { JsonLd } from '@/components/JsonLd'
 import { Reveal } from '@/components/Reveal'
 import { getSettings } from '@/lib/data'
 import { isLocale, t, toLocale } from '@/lib/i18n'
-import { SITE_URL } from '@/lib/site'
+import { mapUrl, parsePin, SITE_URL } from '@/lib/site'
 import '../globals.css'
 
 const body = Manrope({ subsets: ['latin'], variable: '--font-body', display: 'swap' })
@@ -35,6 +35,7 @@ export default async function SiteLayout({ children, params }: Props & { childre
   if (!isLocale(locale)) notFound()
   const tr = t(locale)
   const s = await getSettings(locale)
+  const pin = parsePin(s.mapLocation)
 
   return (
     <html lang={locale} data-scroll-behavior="smooth" className={`${body.variable} ${display.variable} ${bengali.variable}`}>
@@ -53,7 +54,21 @@ export default async function SiteLayout({ children, params }: Props & { childre
             url: `${SITE_URL}/${locale}`,
             telephone: s.phone,
             email: s.email,
-            address: { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'BD' },
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: [s.address, s.landmark].filter(Boolean).join(', '),
+              addressLocality: 'Dhaka',
+              postalCode: '1212',
+              addressCountry: 'BD',
+            },
+            hasMap: mapUrl(s.address, s.mapLocation),
+            ...(pin ? { geo: { '@type': 'GeoCoordinates', latitude: pin.lat, longitude: pin.lng } } : {}),
+            contactPoint: {
+              '@type': 'ContactPoint',
+              contactType: 'customer service',
+              telephone: s.phone,
+              ...(s.contactPerson ? { name: s.contactPerson } : {}),
+            },
             ...(s.socials.length ? { sameAs: s.socials.map((x) => x.href) } : {}),
           }}
         />
