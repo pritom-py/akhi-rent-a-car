@@ -102,7 +102,7 @@ export const SLIDES: { photo: string; ctaLink: string; eyebrow: L; title: L; sub
 
 export const ABOUT = {
   eyebrow: l('New Akhi Rent-a-Car', 'নিউ আখি রেন্ট-এ-কার'),
-  title: l('Car rental from Mohakhali, Dhaka', 'মহাখালী, ঢাকা থেকে কার রেন্টাল'),
+  title: l('Car rental from Gulshan, Dhaka', 'গুলশান, ঢাকা থেকে কার রেন্টাল'),
   text: l(
     'We rent cars, microbuses, SUVs, luxury cars and double cabin pickups on daily and monthly terms. Choose a vehicle, tell us your dates and route, and we will confirm availability and the fare.',
     'আমরা দৈনিক ও মাসিক ভাড়ায় কার, মাইক্রোবাস, এসইউভি, লাক্সারি গাড়ি ও ডাবল কেবিন পিকআপ দিই। গাড়ি বেছে নিয়ে তারিখ ও রুট জানান, আমরা প্রাপ্যতা ও ভাড়া নিশ্চিত করব।',
@@ -122,7 +122,7 @@ export const SETTINGS = {
   whatsapp: '8801625347735',
   email: 'akhicarrental77@gmail.com',
   tagline: l('Daily and monthly car rental in Dhaka', 'ঢাকায় দৈনিক ও মাসিক কার রেন্টাল'),
-  address: l('63, Mohakhali, Dhaka-1213, Bangladesh', '৬৩, মহাখালী, ঢাকা-১২১৩, বাংলাদেশ'),
+  address: l('Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)', 'গুলশান গ্যারেজ, 2/W, বাসা: CWS (C), 8, সাউথ এভিনিউ, গুলশান ১, ঢাকা-১২১২, বাংলাদেশ (সুন্দরবন কুরিয়ার সার্ভিস বিল্ডিং)'),
   footerText: l(
     'Cars, microbuses, SUVs, luxury cars and pickups on daily and monthly rental.',
     'দৈনিক ও মাসিক ভাড়ায় কার, মাইক্রোবাস, এসইউভি, লাক্সারি গাড়ি ও পিকআপ।',

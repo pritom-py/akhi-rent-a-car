@@ -59,7 +59,7 @@ export const SiteSettings: GlobalConfig = {
           name: 'address',
           type: 'text',
           localized: true,
-          defaultValue: '63, Mohakhali, Dhaka-1213, Bangladesh',
+          defaultValue: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)',
         },
         {
           name: 'hours',
@@ -84,7 +84,7 @@ export const SiteSettings: GlobalConfig = {
       type: 'textarea',
       localized: true,
       defaultValue:
-        'New Akhi Rent-a-Car offers cars, microbuses, SUVs and pickups on daily and monthly rental from Mohakhali, Dhaka.',
+        'New Akhi Rent-a-Car offers cars, microbuses, SUVs and pickups on daily and monthly rental from Gulshan, Dhaka.',
     },
     {
       name: 'seo',

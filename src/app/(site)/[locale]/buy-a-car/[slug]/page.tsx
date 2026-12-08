@@ -177,6 +177,8 @@ export default async function SaleCarPage({ params }: Props) {
 
       {!sold && (
         <section id="inquire" className="section reserve">
+          {/* Lets "Request a viewing" scroll here even before the script that ticks the box has loaded. */}
+          {car.viewingAvailable && <span id="request-viewing" />}
           <SectionHead eyebrow={tr('sales_eyebrow')} title={tr('sales_form_title')} text={tr('sales_form_text')} center />
           <div>
             <SalesInquiryForm

@@ -15,7 +15,7 @@ export const CONTACT_DEFAULTS = {
   phone: '+880 1625-347735',
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '8801625347735',
   email: 'akhicarrental77@gmail.com',
-  address: '63, Mohakhali, Dhaka-1213, Bangladesh',
+  address: 'Gulshan Garage, 2/W, House: CWS (C), 8, South Avenue, Gulshan 1, Dhaka-1212, Bangladesh (Sundarban Courier Service Building)',
 }
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`

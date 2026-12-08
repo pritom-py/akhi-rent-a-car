@@ -38,12 +38,11 @@ export function QuickActions({ locale, phone, whatsapp }: { locale: Locale; phon
 }
 
 /**
- * Compact shortcut above the WhatsApp button. It steps aside whenever a form or the
- * footer is on screen, and on phones while the visitor is scrolling down.
+ * Compact desktop shortcut above the WhatsApp button (hidden by CSS on phones and tablets).
+ * It steps aside whenever a form or the footer is on screen.
  */
 function BuyShortcut({ href, text }: { href: string; text: string }) {
   const [blocked, setBlocked] = useState(false)
-  const [scrollingDown, setScrollingDown] = useState(false)
 
   useEffect(() => {
     const visible = new Set<Element>()
@@ -55,23 +54,11 @@ function BuyShortcut({ href, text }: { href: string; text: string }) {
       setBlocked(visible.size > 0)
     })
     document.querySelectorAll('main form, .searchbar, .footer').forEach((el) => observer.observe(el))
-
-    let last = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      if (Math.abs(y - last) < 8) return
-      setScrollingDown(y > last && y > 160)
-      last = y
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('scroll', onScroll)
-    }
+    return () => observer.disconnect()
   }, [])
 
   return (
-    <Link href={href} className={`buy-fab${blocked ? ' is-blocked' : ''}${scrollingDown ? ' is-scrolling' : ''}`}>
+    <Link href={href} className={`buy-fab${blocked ? ' is-blocked' : ''}`}>
       <Icon name="tag" size={17} /> {text}
     </Link>
   )
